@@ -24,6 +24,28 @@ class ContactManager:
         """
         Displays all stored contacts.
         """
+
+    def search_contact_by_id(self, contact_id):
+        """
+        Searches for a contact using its unique ID.
+        """
+        return self.contacts.get(contact_id)
+
+    def search_contacts_by_name(self, name):
+        """
+        Searches for contacts by first or last name.
+        Uses linear search.
+        """
+        results = []
+
+        for contact in self.contacts.values():
+            full_name = contact.get_full_name().lower()
+
+            if name.lower() in full_name:
+                results.append(contact)
+
+        return results
+
         if not self.contacts:
             print("No contacts found.")
             return
