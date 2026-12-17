@@ -24,6 +24,14 @@ class ContactManager:
         """
         Displays all stored contacts.
         """
+        if not self.contacts:
+            print("No contacts found.")
+            return
+
+        for contact in self.contacts.values():
+            print(contact.display_contact())
+            print("-" * 30)
+
 
     def search_contact_by_id(self, contact_id):
         """
@@ -36,57 +44,6 @@ class ContactManager:
         Searches for contacts by first or last name.
         Uses linear search.
         """
-
-    def update_contact(
-        self,
-        contact_id,
-        first_name=None,
-        last_name=None,
-        phone=None,
-        email=None,
-        address=None
-    ):
-        """
-        Updates the details of an existing contact.
-        Only supplied fields are changed.
-        """
-        contact = self.contacts.get(contact_id)
-
-        if contact is None:
-            print("Contact not found.")
-            return False
-
-        if first_name is not None:
-            contact.first_name = first_name
-
-        if last_name is not None:
-            contact.last_name = last_name
-
-        if phone is not None:
-            contact.phone = phone
-
-        if email is not None:
-            contact.email = email
-
-        if address is not None:
-            contact.address = address
-
-        print("Contact updated successfully.")
-        return True
-
-    def delete_contact(self, contact_id):
-        """
-        Deletes a contact using its unique ID.
-        """
-        if contact_id not in self.contacts:
-            print("Contact not found.")
-            return False
-
-        del self.contacts[contact_id]
-
-        print("Contact deleted successfully.")
-        return True
-
         results = []
 
         for contact in self.contacts.values():
@@ -96,11 +53,3 @@ class ContactManager:
                 results.append(contact)
 
         return results
-
-        if not self.contacts:
-            print("No contacts found.")
-            return
-
-        for contact in self.contacts.values():
-            print(contact.display_contact())
-            print("-" * 30)

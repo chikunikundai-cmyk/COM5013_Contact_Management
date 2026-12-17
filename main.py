@@ -35,6 +35,14 @@ def main():
     print("=" * 30)
 
     manager.display_all_contacts()
+        # Search for a contact by ID
+    print("\nSEARCH BY ID")
+    result = manager.search_contact_by_id(1001)
+
+    if result:
+        print(result.display_contact())
+    else:
+        print("Contact not found.")
 
 
 if __name__ == "__main__":
