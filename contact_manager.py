@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+from contact import Contact
 from algorithms import merge_sort
 
 class ContactManager:
@@ -6,8 +9,9 @@ class ContactManager:
     """
 
     def __init__(self):
-        # Dictionary stores contacts using their unique ID.
         self.contacts = {}
+        self.file_path = Path(__file__).with_name("contacts.json")
+        self.load_contacts()
     
     def update_contact(
         self,
@@ -42,6 +46,7 @@ class ContactManager:
             contact.address = address
 
         print("Contact updated successfully.")
+        self.save_contacts()
         return True
 
     def delete_contact(self, contact_id):
@@ -57,6 +62,7 @@ class ContactManager:
             return False
 
         self.contacts[contact.contact_id] = contact
+        self.save_contacts()
         print("Contact added successfully.")
         return True
 
@@ -102,6 +108,7 @@ class ContactManager:
             return False
 
         del self.contacts[contact_id]
+        self.save_contacts()
 
         print("Contact deleted successfully.")
         return True
@@ -124,6 +131,50 @@ class ContactManager:
             print(contact.display_contact())
             print("-" * 30)
 
+    def save_contacts(self):
+        """Saves all contacts to a JSON file."""
 
+        data = []
 
+        for contact in self.contacts.values():
+            data.append({
+                "contact_id": contact.contact_id,
+                "first_name": contact.first_name,
+                "last_name": contact.last_name,
+                "phone": contact.phone,
+                "email": contact.email,
+                "address": contact.address
+            })
 
+        with open(self.file_path, "w", encoding="utf-8") as file:
+            json.dump(data, file, indent=4)
+
+        print("Contacts saved successfully.")
+
+    def load_contacts(self):
+        """Loads contacts from the JSON file."""
+
+        if not self.file_path.exists():
+            return
+
+        try:
+            with open(self.file_path, "r", encoding="utf-8") as file:
+                data = json.load(file)
+
+            for item in data:
+                contact = Contact(
+                    item["contact_id"],
+                    item["first_name"],
+                    item["last_name"],
+                    item["phone"],
+                    item["email"],
+                    item["address"]
+                )
+
+                self.contacts[contact.contact_id] = contact
+
+            print("Contacts loaded successfully.")
+
+        except (json.JSONDecodeError, KeyError, ValueError, TypeError) as error:
+            print("Error loading contacts:", error)
+     

@@ -1,0 +1,10 @@
+[
+    {
+        "contact_id": 1001,
+        "first_name": "John",
+        "last_name": "Smith",
+        "phone": "07000000000",
+        "email": "john@example.com",
+        "address": "10 High Street"
+    }
+]
