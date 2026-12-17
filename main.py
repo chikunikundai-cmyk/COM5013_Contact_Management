@@ -45,6 +45,29 @@ def main():
         print("Contact not found.")
 
 
+ 
+    # Update John's phone number
+    print("\nUPDATE CONTACT")
+    manager.update_contact(
+        1001,
+        phone="07000000000"
+    )
+
+    # Display updated contact
+    updated_contact = manager.search_contact_by_id(1001)
+
+    if updated_contact:
+        print(updated_contact.display_contact())
+
+    # Delete Sarah's contact
+    print("\nDELETE CONTACT")
+    manager.delete_contact(1002)
+
+    # Display all remaining contacts
+    print("\nREMAINING CONTACTS")
+    manager.display_all_contacts()
+
+  
 if __name__ == "__main__":
     main()
 
