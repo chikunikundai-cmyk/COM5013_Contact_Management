@@ -1,3 +1,4 @@
+from algorithms import merge_sort
 
 class ContactManager:
     """
@@ -104,7 +105,24 @@ class ContactManager:
 
         print("Contact deleted successfully.")
         return True
+    
 
+    def display_sorted_contacts(self):
+        """Displays contacts in alphabetical order."""
+
+        if not self.contacts:
+            print("No contacts available to sort.")
+            return
+
+        sorted_contacts = merge_sort(
+            list(self.contacts.values())
+        )
+
+        print("\nCONTACTS SORTED ALPHABETICALLY")
+
+        for contact in sorted_contacts:
+            print(contact.display_contact())
+            print("-" * 30)
 
 
 

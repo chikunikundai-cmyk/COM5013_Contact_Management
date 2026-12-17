@@ -26,6 +26,9 @@ def main():
         "25 Green Road"
     )
 
+    manager.display_all_contacts()
+    manager.display_sorted_contacts()
+    
     # Add contacts
     manager.add_contact(contact1)
     manager.add_contact(contact2)
