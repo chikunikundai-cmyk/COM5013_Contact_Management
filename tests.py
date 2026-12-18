@@ -1,4 +1,5 @@
 
+
 import unittest
 import tempfile
 from pathlib import Path
@@ -95,6 +96,31 @@ class TestContactManagement(unittest.TestCase):
             new_manager.contacts[1001].first_name,
             "John"
         )
+    
+    def test_large_contact_id_save_and_load(self):
+        large_id = 9223372036854775808
+        contact = Contact(
+            large_id,
+            "Large",
+            "Number",
+            "07000000000",
+            "large@example.com",
+            "Test Address"
+        )
+        self.manager.contacts[large_id] = contact
+        self.manager.save_contacts()
+
+        new_manager = ContactManager.__new__(ContactManager)
+        new_manager.contacts = {}
+        new_manager.file_path = self.manager.file_path
+        new_manager.load_contacts()
+
+        self.assertIn(large_id, new_manager.contacts)
+        self.assertEqual(
+            new_manager.contacts[large_id].contact_id,
+            large_id
+        )
+
 
 
 if __name__ == "__main__":
