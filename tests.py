@@ -56,6 +56,16 @@ class TestContactManagement(unittest.TestCase):
         self.assertTrue(result)
         self.assertNotIn(1001, self.manager.contacts)
 
+        # Create a new manager to simulate restarting the application
+        new_manager = ContactManager.__new__(ContactManager)
+        new_manager.contacts = {}
+        new_manager.file_path = self.manager.file_path
+        new_manager.load_contacts()
+
+        # Confirm the deleted contact is not restored
+        self.assertNotIn(1001, new_manager.contacts)
+
+
     def test_search_contact(self):
         contact = self.create_contact()
         self.manager.contacts[contact.contact_id] = contact
